@@ -1,0 +1,20 @@
+[Unit]
+Description=CamLock Face Recognition Screen Lock
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+# Use the installed camlock command, or specify full path to venv
+ExecStart=/usr/bin/env camlock
+# Alternative: Use venv directly
+# ExecStart=%h/path/to/camlock/venv/bin/camlock
+Restart=on-failure
+RestartSec=5
+
+# Environment for Wayland
+Environment=DISPLAY=:0
+Environment=XDG_SESSION_TYPE=wayland
+
+[Install]
+WantedBy=graphical-session.target
